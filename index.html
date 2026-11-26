@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio de Paula López Jiménez: automatización con IA y n8n.">
+<title>Paula López · Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Una columna tranquila: cabecera con nombre, el proyecto Cribot con su vídeo y su flujo de nodos, lo próximo y el contacto. */
+  /* Paleta «Ciruela de noche»: siempre oscura, a propósito. */
+  :root {
+    --bg: #1a1320;
+    --surface: #251b2d;
+    --fg: #f1eaf5;
+    --muted: #b3a5bd;
+    --line: #3a2d45;
+    --accent: #c9a2f0;
+    --accent-soft: #33244a;
+    --oro: #e8b97a;
+    --verde: #5cc28a;
+    --amarillo: #e2b04a;
+    --rojo: #ec7a72;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 1rem; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 3rem 4rem;
+  }
+  .hoja { max-width: 52rem; margin: 0 auto; display: grid; gap: 3.5rem; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  header { display: grid; gap: .9rem; }
+  .etiqueta { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -.02em; }
+  .rol { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
+  .datos { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .92rem; color: var(--muted); }
+
+  section { display: grid; gap: 1.4rem; }
+  .cabeza { display: grid; gap: .5rem; }
+  h2 { font-size: 1.9rem; font-weight: 700; }
+  .lead { font-size: 1.08rem; max-width: 40rem; }
+
+  .video { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px -20px #000; }
+  .hechos div:first-child dd { color: var(--oro); font-weight: 600; }
+  .titulo-proy { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .sello { font-family: var(--mono); font-size: .8rem; color: var(--oro); border: 1px solid var(--oro); border-radius: 999px; padding: .2rem .7rem; }
+  button { color: var(--accent); }
+  .video video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video figcaption { padding: .7rem 1rem; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  .colores { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .9rem; }
+  .chip i { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; }
+
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; counter-reset: nodo; }
+  .flujo li { counter-increment: nodo; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; display: grid; gap: .35rem; align-content: start; min-width: 0; position: relative; }
+  .flujo li::before { content: "Nodo " counter(nodo); font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .04em; }
+  .flujo b { font-family: var(--mono); font-size: .82rem; font-weight: 500; color: var(--accent); }
+  .flujo span { font-size: .85rem; color: var(--muted); line-height: 1.45; }
+  .flujo li.clave { border-color: var(--accent); background: var(--accent-soft); }
+  @media (max-width: 760px) { .flujo { grid-template-columns: 1fr; } }
+
+  .hechos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .hechos div { border-top: 2px solid var(--line); padding-top: .7rem; display: grid; gap: .2rem; }
+  .hechos dt { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .hechos dd { margin: 0; font-size: .95rem; }
+
+  .proximo { border: 1px dashed var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; display: grid; gap: .4rem; }
+  .proximo h2 { font-size: 1.35rem; }
+  .proximo p { color: var(--muted); }
+
+  .contacto { display: grid; gap: .8rem; }
+  .linea { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .linea code { font-family: var(--mono); font-size: .95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .6rem; user-select: all; }
+  button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+  button:hover { background: var(--accent-soft); }
+  footer { font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main class="hoja">
+  <header>
+    <span class="etiqueta">Portfolio · automatización con IA</span>
+    <h1>Paula López Jiménez</h1>
+    <p class="rol">Perfil junior de automatización con IA. Construyo flujos en n8n que conectan webs, APIs e inteligencia artificial, y compruebo con pruebas que hacen lo que deben.</p>
+    <div class="datos">
+      <span>Valencia, España</span>
+      <span>Disponible en remoto</span>
+      <span>Español, valenciano e inglés</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="cribot">
+    <div class="cabeza">
+      <span class="etiqueta">Proyecto 1</span>
+      <div class="titulo-proy"><h2 id="cribot">Cribot</h2><span class="sello">20 de 20 pruebas</span></div>
+      <p class="lead">Una web que analiza ofertas de empleo y señala posibles estafas. Pegas el texto de la oferta y te devuelve un color, el motivo y la frase exacta que lo demuestra.</p>
+    </div>
+
+    <figure class="video" style="margin:0">
+      <video controls preload="metadata" playsinline poster="cribot-portada.jpg">
+        <source src="cribot.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+      <figcaption><span>Demostración y explicación del flujo</span><span>4:52</span></figcaption>
+    </figure>
+
+    <div class="colores" aria-label="Resultados posibles">
+      <span class="chip"><i style="background:var(--verde)"></i>Verde: sin señales de estafa</span>
+      <span class="chip"><i style="background:var(--amarillo)"></i>Amarillo: hay que revisarla</span>
+      <span class="chip"><i style="background:var(--rojo)"></i>Rojo: riesgo alto de estafa</span>
+    </div>
+
+    <h3>Cómo funciona por dentro: un flujo de n8n de cinco nodos</h3>
+    <ol class="flujo">
+      <li><b>Webhook</b><span>Recibe la oferta desde la web y solo la deja pasar con la clave correcta.</span></li>
+      <li><b>Preparar</b><span>Separa mis reglas del texto de la oferta, para que la IA no obedezca órdenes escondidas en el anuncio.</span></li>
+      <li><b>Preguntar a la IA</b><span>Hace la misma pregunta dos veces, porque la IA no siempre contesta igual.</span></li>
+      <li class="clave"><b>Comprobar</b><span>Mira que cada frase citada esté de verdad en la oferta. El color lo deciden mis reglas, no la IA.</span></li>
+      <li><b>Respond to Webhook</b><span>Devuelve a la web el color, las señales y las frases.</span></li>
+    </ol>
+
+    <dl class="hechos" style="margin:0">
+      <div><dt>Pruebas</dt><dd>20 ofertas de prueba con el resultado esperado escrito antes. Coinciden las 20.</dd></div>
+      <div><dt>Herramientas</dt><dd>n8n, webhooks, API de IA, JSON, HTML, CSS y JavaScript.</dd></div>
+      <div><dt>Límites</dt><dd>Avisa, pero no garantiza nada. Necesita más pruebas con ofertas reales.</dd></div>
+    </dl>
+  </section>
+
+  <aside class="proximo" aria-labelledby="peekrank">
+    <span class="etiqueta">Proyecto 2 · en preparación</span>
+    <h2 id="peekrank">Flujo de n8n para PeekRank</h2>
+    <p>El flujo semanal de n8n que he construido para la aplicación PeekRank. El vídeo llegará pronto.</p>
+  </aside>
+
+  <section class="contacto" aria-labelledby="contacto">
+    <h2 id="contacto">Contacto</h2>
+    <div class="linea">
+      <code id="correo">pljwork21@gmail.com</code>
+      <button type="button" id="copiar">Copiar correo</button>
+    </div>
+    <div class="linea">
+      <a href="https://www.linkedin.com/in/paulaMLJ" target="_blank" rel="noopener">linkedin.com/in/paulaMLJ</a>
+    </div>
+  </section>
+
+  <footer>Paula López Jiménez · 2026</footer>
+</main>
+
+<script>
+  document.getElementById('copiar').addEventListener('click', function () {
+    var b = this, t = document.getElementById('correo').textContent;
+    var hecho = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar correo'; }, 1800); };
+    var seleccionar = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('correo')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Pulsa Ctrl + C'; };
+    try { navigator.clipboard.writeText(t).then(hecho, seleccionar); } catch (e) { seleccionar(); }
+  });
+</script>
+
+</body>
+</html>
