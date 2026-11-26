@@ -75,7 +75,8 @@
   .flujo b { font-family: var(--mono); font-size: .82rem; font-weight: 500; color: var(--accent); }
   .flujo span { font-size: .85rem; color: var(--muted); line-height: 1.45; }
   .flujo li.clave { border-color: var(--accent); background: var(--accent-soft); }
-  @media (max-width: 760px) { .flujo { grid-template-columns: 1fr; } }
+  .flujo-9 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .flujo, .flujo-9 { grid-template-columns: 1fr; } }
 
   .hechos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
   .hechos div { border-top: 2px solid var(--line); padding-top: .7rem; display: grid; gap: .2rem; }
@@ -110,6 +111,7 @@
     <h1>Paula López Jiménez</h1>
     <p class="rol">Perfil junior de automatización con IA. Construyo flujos en n8n que conectan webs, APIs e inteligencia artificial, y compruebo con pruebas que hacen lo que deben.</p>
     <div class="datos">
+      <a href="https://www.linkedin.com/in/paulaMLJ" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/Pauliscode" target="_blank" rel="noopener">github.com/Pauliscode</a>
       <span>Valencia, España</span>
       <span>Disponible en remoto</span>
@@ -156,11 +158,39 @@
     <p><a class="enlace-codigo" href="https://github.com/Pauliscode/cribot" target="_blank" rel="noopener">Ver el código en GitHub →</a></p>
   </section>
 
-  <aside class="proximo" aria-labelledby="peekrank">
-    <span class="etiqueta">Proyecto 2 · en preparación</span>
-    <h2 id="peekrank">Flujo de n8n para PeekRank</h2>
-    <p>El flujo semanal de n8n que he construido para la aplicación PeekRank. El vídeo llegará pronto.</p>
-  </aside>
+  <section aria-labelledby="peekrank">
+    <div class="cabeza">
+      <span class="etiqueta">Proyecto 2</span>
+      <div class="titulo-proy"><h2 id="peekrank">Novedades semanales de PeekRank</h2><span class="sello">Flujo de n8n · 9 nodos</span></div>
+      <p class="lead">PeekRank es una aplicación de su propio equipo. Mi parte es la automatización: un flujo de n8n que cada miércoles a las 8:00 consulta su API, se queda solo con los cambios públicos de la semana y envía un único correo con el resumen.</p>
+    </div>
+
+    <figure class="video" style="margin:0">
+      <video controls preload="metadata" playsinline poster="peekrank-portada.jpg">
+        <source src="peekrank.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+      <figcaption><span>Animación del flujo, nodo a nodo</span><span>0:35</span></figcaption>
+    </figure>
+
+    <h3>El recorrido: pedir, comprobar, separar, filtrar, juntar, redactar y enviar</h3>
+    <ol class="flujo flujo-9">
+      <li><b>Schedule</b><span>Se pone en marcha cada miércoles a las 8:00.</span></li>
+      <li><b>HTTP Request</b><span>Pide a la API de PeekRank los cambios de la semana anterior.</span></li>
+      <li><b>If</b><span>Si no hay cambios públicos, se para: nunca envía un correo vacío.</span></li>
+      <li><b>Split Out ×2</b><span>Separa las versiones y, dentro de cada una, los cambios.</span></li>
+      <li class="clave"><b>Filter</b><span>Deja pasar solo los cambios marcados como públicos.</span></li>
+      <li><b>Aggregate</b><span>Los vuelve a juntar en una sola lista.</span></li>
+      <li><b>Code</b><span>Escribe el asunto y el texto del correo.</span></li>
+      <li><b>Send Email</b><span>Envía el resumen semanal.</span></li>
+    </ol>
+
+    <dl class="hechos" style="margin:0">
+      <div><dt>Prueba real</dt><dd>2 versiones, 6 cambios, 4 públicos: 1 correo enviado.</dd></div>
+      <div><dt>Detalles</dt><dd>Fechas de lunes a domingo en hora de Madrid, clave guardada en una credencial y hasta 3 reintentos.</dd></div>
+      <div><dt>Cómo se hizo</dt><dd>En n8n, con ayuda de IA, a partir de las especificaciones del equipo de PeekRank.</dd></div>
+    </dl>
+  </section>
 
   <section class="contacto" aria-labelledby="contacto">
     <h2 id="contacto">Contacto</h2>
